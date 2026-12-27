@@ -1,0 +1,14 @@
+{
+  "title": "Explain Kubernetes in 20 words",
+  "updated": "2026-12-27 12:19:28",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Explain Kubernetes in 20 words"
+    },
+    {
+      "role": "assistant",
+      "content": "Kubernetes is an open-source container orchestration platform automating deployment, scaling, and management of containerized applications across distributed clusters. (20 words)"
+    }
+  ]
+}

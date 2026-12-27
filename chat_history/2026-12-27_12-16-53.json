@@ -1,0 +1,22 @@
+{
+  "title": "Explain Segment tree in 20 words",
+  "updated": "2026-12-27 12:18:10",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Explain Segment tree in 20 words"
+    },
+    {
+      "role": "assistant",
+      "content": "Segment tree is a binary tree data structure that enables efficient range queries and updates on arrays in logarithmic time."
+    },
+    {
+      "role": "user",
+      "content": "can you tell me what did I ask you in my last message"
+    },
+    {
+      "role": "assistant",
+      "content": "In your last message, you asked me to \"Explain Segment tree in 20 words\"."
+    }
+  ]
+}
