@@ -1,0 +1,100 @@
+{
+  "title": "Hi, what is current time of city where I",
+  "updated": "2026-12-27 17:41:01",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Hi, what is current time of city where I live"
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_wzdt23c5",
+          "type": "function",
+          "function": {
+            "name": "get_user_city",
+            "arguments": "{}"
+          }
+        },
+        {
+          "id": "call_ie2sd76s",
+          "type": "function",
+          "function": {
+            "name": "get_current_time",
+            "arguments": "{}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_wzdt23c5",
+      "content": "Bangalore"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_ie2sd76s",
+      "content": "2026-12-27 17:38:45"
+    },
+    {
+      "role": "assistant",
+      "content": "The current time in your city, Bangalore, is **2026-12-27 17:38:45**. This information is based on your location and real-time system data. Let me know if you need further assistance!"
+    },
+    {
+      "role": "user",
+      "content": "what is the weather of Delhi ?"
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_sx7qsk36",
+          "type": "function",
+          "function": {
+            "name": "get_city_weather",
+            "arguments": "{\"city\":\"Delhi\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_sx7qsk36",
+      "content": "Delhi: \ud83c\udf26\ufe0f  +23\u00b0C\n"
+    },
+    {
+      "role": "assistant",
+      "content": "The current weather in Delhi is \ud83c\udf26\ufe0f **+23\u00b0C**. Let me know if you need further assistance!"
+    },
+    {
+      "role": "user",
+      "content": "how many days of maternity leave is given to employees in our organisation ?"
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_xi4yo3ow",
+          "type": "function",
+          "function": {
+            "name": "search_knowledge_base",
+            "arguments": "{\"query\":\"maternity leave days Zorvex Technologies\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_xi4yo3ow",
+      "content": "[('leave_policy.txt',) #(0,)]\nLeave Policy - Casual Leave\nEvery employee at Zorvex Technologies gets 12 days of casual leave per year. Casual leave must be applied at least one day in advance and cannot be carried forward.\n\n[('hr_docs.txt',) #(0,)]\nHR - Working Hours\nCore working hours at Zorvex are 10 AM to 4 PM. Employees must complete 8 hours a day, and the office is open Monday to Friday."
+    },
+    {
+      "role": "assistant",
+      "content": "The knowledge base does not contain specific information about maternity leave policies at Zorvex Technologies. While the system shows entries for casual leave (12 days/year) and working hours, **no maternity leave details** are documented in the available policy files. For accurate information, please consult your HR department directly. \n\n*(Source: Search results from Zorvex Technologies knowledge base)*"
+    }
+  ]
+}

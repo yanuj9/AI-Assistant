@@ -1,14 +1,16 @@
 # standard library imports
 import os
 from types import SimpleNamespace
+import atexit
 
 # Third-party imports
 from openai import OpenAI
 from dotenv import load_dotenv
 
 # Local imports
+import mcp_client
 from Utilities.utilities import log
-from tools import TOOLS, run_tool
+from tools import TOOLS as LOCAL_TOOLS, run_tool as run_local_tool
 from memory import list_chats, save_chat, load_chat
 
 
@@ -34,6 +36,11 @@ client = OpenAI(
     base_url=os.getenv("BASE_URL"),
     api_key=os.environ["API_KEY"]
 )
+
+mcp_client.start()
+atexit.register(mcp_client.stop)
+
+TOOLS = LOCAL_TOOLS + mcp_client.TOOLS
 
 messages = []
 
@@ -121,6 +128,14 @@ def build_tool_calls_payload(tool_calls):
         payload.append(tool_call_dict)
 
     return payload
+
+# The router : decides where a tool call goes -> Local Tool or MCP Tool
+def run_tool(tool_call):
+    if tool_call.function.name in mcp_client.NAMES:
+        return mcp_client.run_tool(tool_call)
+
+    return run_local_tool(tool_call)
+
 
 def show_chats(chats):
     chat_number = 1
